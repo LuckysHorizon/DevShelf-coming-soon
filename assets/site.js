@@ -18,6 +18,20 @@
     });
   });
 
+  /* Touch bubble: a glass droplet blooms from where a button is pressed */
+  document.addEventListener("pointerdown", function (e) {
+    var b = e.target.closest(".btn, [role=tab], .nav nav a");
+    if (!b || reduced || e.button > 0) return;
+    var r = b.getBoundingClientRect(), d = Math.hypot(r.width, r.height) * 2;
+    var s = document.createElement("span");
+    s.className = "bubble";
+    s.style.setProperty("--x", (e.clientX - r.left) + "px");
+    s.style.setProperty("--y", (e.clientY - r.top) + "px");
+    s.style.setProperty("--d", d + "px");
+    b.appendChild(s);
+    s.addEventListener("animationend", function () { s.remove(); });
+  });
+
   /* Shelf tilt follows the pointer */
   var shelf = $("#shelf");
   if (shelf && !reduced && window.matchMedia("(pointer:fine)").matches) {
