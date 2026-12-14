@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>devShelf · Showcase, hire, trade and build with developers</title>
+<meta name="description" content="devShelf is the developer-first home for live projects. Showcase your work, get hired from proof, buy or sell websites and projects, and find collaborators. Join the waitlist.">
+<meta name="theme-color" content="#eaf0eb">
+<meta property="og:title" content="devShelf: put your work on the shelf">
+<meta property="og:description" content="Showcase live projects, get hired from proof, and buy or sell what developers build. Early access opens soon.">
+<meta property="og:image" content="assets/img/JKUTrJ4vK00.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b2218'/%3E%3Crect x='7' y='19' width='18' height='3' rx='1.5' fill='%2334d17f'/%3E%3Crect x='9' y='9' width='5' height='9' rx='1.5' fill='%23fff'/%3E%3Crect x='16' y='12' width='7' height='6' rx='1.5' fill='%23b8f0cf'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#main" aria-label="devShelf home">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i><b></b></span>devShelf
+    </a>
+    <nav aria-label="Sections">
+      <a href="#explore">What you can do</a>
+      <a href="#listings">Listings</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-ink btn-sm" href="#join" data-focus-join>Join the waitlist</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-copy">
+    <p class="status"><span class="pulse" aria-hidden="true"></span>Early access opens 1 February 2027</p>
+    <h1 id="hero-title">Put your work<br>on the shelf.</h1>
+    <p class="lead">devShelf is one page for everything you have shipped. Show live projects, get hired from proof instead of promises, and buy or sell the websites and apps developers build.</p>
+
+    <form class="wl wl-hero" data-waitlist novalidate>
+      <label class="sr" for="hero-email">Email address</label>
+      <div class="field glass">
+        <input id="hero-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@domain.dev" required>
+        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="role" value="developer">
+        <input type="hidden" name="source" value="hero">
+        <button class="btn btn-green" type="submit"><span>Join the waitlist</span></button>
+      </div>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="fine">Free for developers. One email when early access opens, nothing else.</p>
+  </div>
+
+  <!-- The shelf -->
+  <div class="shelf-stage" aria-hidden="true">
+    <div class="shelf" id="shelf">
+      <figure class="item it-1"><div class="screen"><img src="assets/img/JKUTrJ4vK00.jpg" alt="" width="1400" height="933" fetchpriority="high"></div><figcaption><b>Invoicely</b><span>Next.js, Postgres</span><em class="tag live">Live</em></figcaption></figure>
+      <figure class="item it-2 phone"><div class="screen"><img src="assets/img/nOY38cJyZaA.jpg" alt="" width="1400" height="1050"></div><figcaption><b>Trailmate</b><span>React Native</span><em class="tag live">Live</em></figcaption></figure>
+      <figure class="item it-3 big"><div class="screen"><img src="assets/img/U6L073YlbMo.jpg" alt="" width="1400" height="700"></div><figcaption><b>Landing kit</b><span>Astro template</span><em class="tag sale">$120</em></figcaption></figure>
+      <figure class="item it-4"><div class="screen"><img src="assets/img/zXA0jx1vrVk.jpg" alt="" width="1400" height="933"></div><figcaption><b>Pixel CRM</b><span>Laravel</span><em class="tag offer">Taking offers</em></figcaption></figure>
+      <figure class="item it-5 phone"><div class="screen"><img src="assets/img/s_YxJc7cdqc.jpg" alt="" width="1400" height="933"></div><figcaption><b>Pulse</b><span>Flutter</span><em class="tag live">Live</em></figcaption></figure>
+      <div class="plank"><span class="plank-top"></span><span class="plank-edge"></span></div>
+    </div>
+    <div class="floor"></div>
+    <div class="note note-a glass"><small>Recruiter at Northwind</small><b>Interview request</b><span>Opened Invoicely and liked the billing flow. Free this week?</span></div>
+    <div class="note note-b glass"><small>Marketplace</small><b>Request to buy</b><span>Landing kit, offer of $120</span></div>
+  </div>
+</section>
+
+<!-- EXPLORER -->
+<section id="explore" class="explore" aria-labelledby="explore-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="explore-title">One shelf instead of five tools.</h2>
+      <p>Portfolio, job board, marketplace and team finder usually live in different places. On devShelf they share one profile and one link.</p>
+    </div>
+
+    <div class="explorer glass-deep">
+      <div class="tabs" role="tablist" aria-label="What you can do on devShelf">
+        <button role="tab" id="t-show" aria-controls="p-show" aria-selected="true">Showcase</button>
+        <button role="tab" id="t-hire" aria-controls="p-hire" aria-selected="false" tabindex="-1">Get hired</button>
+        <button role="tab" id="t-trade" aria-controls="p-trade" aria-selected="false" tabindex="-1">Buy and sell</button>
+        <button role="tab" id="t-team" aria-controls="p-team" aria-selected="false" tabindex="-1">Collaborate</button>
+        <span class="tab-glide" aria-hidden="true"></span>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-show" aria-labelledby="t-show">
+        <div class="panel-copy">
+          <h3>Live projects, not screenshots.</h3>
+          <ul>
+            <li><b>Add a project</b>Paste the live link, tag the stack and say what it does in a sentence.</li>
+            <li><b>Show it running</b>Visitors open the real product, so your work does the talking.</li>
+            <li><b>Share one link</b>devshelf.in/yourname goes on your résumé, GitHub and LinkedIn.</li>
+          </ul>
+        </div>
+        <div class="panel-shot"><img src="assets/img/hpjSkU2UYSU.jpg" alt="A laptop on a glass table showing an analytics dashboard" loading="lazy" width="1400" height="997"></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-hire" aria-labelledby="t-hire" hidden>
+        <div class="panel-copy">
+          <h3>Hire from what people shipped.</h3>
+          <ul>
+            <li><b>Search by stack</b>Recruiters filter by technology, experience and city.</li>
+            <li><b>Open the live work</b>See what a candidate built before sending a message.</li>
+            <li><b>Talk directly</b>Interview requests land in your inbox on devShelf. No middlemen.</li>
+          </ul>
+        </div>
+        <div class="panel-shot"><img src="assets/img/6Pa7l0unTAY.jpg" alt="A laptop on an office desk showing a company website" loading="lazy" width="1400" height="1050"></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-trade" aria-labelledby="t-trade" hidden>
+        <div class="panel-copy">
+          <h3>Buy, sell or ask for any project.</h3>
+          <ul>
+            <li><b>List it</b>Websites, apps, templates and code, with a fixed price or open to offers.</li>
+            <li><b>Request to buy</b>Send the owner an offer on anything listed, in one click.</li>
+            <li><b>Get it seen</b>Listings reach developers and buyers browsing by stack.</li>
+          </ul>
+        </div>
+        <div class="panel-shot"><img src="assets/img/jczSZ-L8rh8.jpg" alt="A tablet showing a content website with images and text" loading="lazy" width="1400" height="933"></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-team" aria-labelledby="t-team" hidden>
+        <div class="panel-copy">
+          <h3>Find the people to build with.</h3>
+          <ul>
+            <li><b>Post what you are building</b>Describe the project and the roles you are missing.</li>
+            <li><b>Find builders by stack</b>Browse developers whose live work matches what you need.</li>
+            <li><b>Launch together</b>Ship it, then put it on both of your shelves.</li>
+          </ul>
+        </div>
+        <div class="panel-shot"><img src="assets/img/weRQAu9TA-A.jpg" alt="Mobile app screens laid out side by side" loading="lazy" width="1400" height="933"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section id="listings" class="listings" aria-labelledby="listings-title">
+  <div class="wrap sec-head">
+    <h2 id="listings-title">The kind of work that goes on a shelf.</h2>
+    <p>Example listings: live products, templates for sale and projects open to offers.</p>
+  </div>
+  <div class="rail" aria-hidden="true"><div class="rail-track" id="rail"></div></div>
+</section>
+
+<!-- JOIN -->
+<section id="join" class="join-sec" aria-labelledby="join-title">
+  <div class="join lacquer">
+    <div class="join-copy">
+      <h2 id="join-title">Claim your shelf before launch.</h2>
+      <p>Join the waitlist and reserve your handle. We email you once, on the day early access opens.</p>
+      <div class="count" aria-label="Time until early access">
+        <div><b id="cd-d">--</b><small>days</small></div>
+        <div><b id="cd-h">--</b><small>hours</small></div>
+        <div><b id="cd-m">--</b><small>minutes</small></div>
+        <div><b id="cd-s">--</b><small>seconds</small></div>
+      </div>
+    </div>
+
+    <form class="wl wl-full" data-waitlist novalidate>
+      <fieldset class="roles">
+        <legend>I am joining as</legend>
+        <label><input type="radio" name="role" value="developer" checked><span>Developer</span></label>
+        <label><input type="radio" name="role" value="recruiter"><span>Recruiter</span></label>
+        <label><input type="radio" name="role" value="buyer"><span>Buyer</span></label>
+      </fieldset>
+      <label class="lbl" for="join-email">Email address</label>
+      <input class="inp" id="join-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@domain.dev" required>
+      <label class="lbl" for="join-handle">Handle to reserve <span>optional</span></label>
+      <div class="inp handle"><span aria-hidden="true">devshelf.in/</span><input id="join-handle" name="handle" autocomplete="username" placeholder="yourname" maxlength="30" spellcheck="false" autocapitalize="none"></div>
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="source" value="join">
+      <button class="btn btn-ink btn-lg" type="submit"><span>Join the waitlist</span></button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <h2 id="faq-title">Questions</h2>
+    <details><summary>What is devShelf?</summary><p>A developer-first platform to showcase live projects, get hired from proven work, buy or sell websites and projects, and find people to build with.</p></details>
+    <details><summary>When does it launch?</summary><p>Early access opens on 1 February 2027. Everyone on the waitlist gets an email that day, in the order they joined.</p></details>
+    <details><summary>Is it free?</summary><p>Creating a profile and showcasing projects is free for developers.</p></details>
+    <details><summary>How do buying and selling work?</summary><p>Sellers list a website, app, template or codebase with a price or open to offers. Buyers buy it outright or send a request to buy, then talk to the owner on devShelf.</p></details>
+    <details><summary>I am a recruiter. Can I join?</summary><p>Yes. Pick “Recruiter” when you join the waitlist and we will set you up with search when early access opens.</p></details>
+    <details><summary>What happens to my email?</summary><p>We use it to tell you when early access opens and to hold your handle. We do not share it or send marketing in between.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© 2026 devShelf. Built by <a href="https://manikantaboda.in">manikantaboda.in</a></span>
+      <span>Project photos from <a href="https://unsplash.com" rel="noopener">Unsplash</a>, credited in <a href="assets/img/credits.json">credits</a>.</span>
+    </div>
+    <div class="wordmark" aria-hidden="true">devShelf</div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
