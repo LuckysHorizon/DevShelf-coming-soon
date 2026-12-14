@@ -53,13 +53,13 @@ a{color:inherit}
 .btn:hover::after{transform:translateX(120%)}
 .btn:hover{box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -6px 12px rgba(0,0,0,.18),inset 0 10px 18px -8px rgba(255,255,255,.32),0 1px 2px rgba(var(--b),.3),0 20px 34px -12px rgba(var(--b),.8)}
 .btn:active{transform:scale(.96);transition-duration:.12s}
-.btn span{position:relative;z-index:2}
+.btn>span:not(.bubble){position:relative;z-index:2}
 .btn-green{--b:18,150,86}
 .btn-ink{--b:11,34,24}
 .btn-sm{padding:11px 18px;font-size:15px}
 .btn-lg{padding:18px 28px;font-size:17px;width:100%}
 /* Touch bubble: a glass droplet that blooms from the press point */
-.bubble{position:absolute;z-index:1;left:var(--x);top:var(--y);width:var(--d);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);border-radius:50%;pointer-events:none;
+.bubble,.btn .bubble{position:absolute;z-index:1;left:var(--x);top:var(--y);width:var(--d);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);border-radius:50%;pointer-events:none;
   background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75) 0,rgba(255,255,255,.28) 22%,rgba(255,255,255,.1) 48%,rgba(255,255,255,.22) 66%,rgba(255,255,255,0) 70%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);transform:scale(0);opacity:1;animation:bubble .75s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes bubble{60%{opacity:.9}to{transform:scale(1);opacity:0}}
@@ -120,7 +120,7 @@ h1{font-size:clamp(56px,9.6vw,138px);line-height:.94;letter-spacing:-.022em;word
 
 /* Joined state: the button confirms first, then the form becomes a card */
 .btn.joined{--b:18,150,86;pointer-events:none;animation:joinpop .6s cubic-bezier(.3,1.6,.5,1)}
-@keyframes joinpop{40%{transform:scale(1.08)}}
+@keyframes joinpop{40%{transform:scale(1.03)}}
 .btn .ck{width:18px;height:18px;margin-right:2px;position:relative;z-index:2}
 .btn .ck path,.done .ck path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .1s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -259,8 +259,8 @@ section{position:relative}
 .lacquer::after{content:"";position:absolute;z-index:-1;right:-120px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(52,209,127,.35),transparent)}
 .join h2{font-size:clamp(42px,5.6vw,78px);line-height:.92;color:#fff;}
 .join-copy p{font-size:18px;color:#b9d7c6;max-width:440px;margin:20px 0 34px}
-.count{display:flex;gap:10px;flex-wrap:wrap}
-.count div{min-width:86px;padding:14px 12px 12px;border-radius:18px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:400px}
+.count div{min-width:0;padding:14px 12px 12px;border-radius:18px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 .count b{display:block;font:600 38px/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#fff}
 .count small{font-size:13px;color:#9cc2ad}
 .wl-full{background:linear-gradient(180deg,#ffffff,#eef4f0);color:var(--ink);border-radius:30px;padding:28px;box-shadow:inset 0 1px 0 #fff,0 30px 60px -24px rgba(0,0,0,.6)}
