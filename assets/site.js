@@ -33,7 +33,7 @@
   });
 
   /* Shelf tilt follows the pointer */
-  var shelf = $("#shelf");
+  var shelf = $("#win");
   if (shelf && !reduced && window.matchMedia("(pointer:fine)").matches) {
     var stage = shelf.parentElement, raf = 0;
     stage.parentElement.addEventListener("pointermove", function (e) {
@@ -42,8 +42,8 @@
         raf = 0;
         var r = stage.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        shelf.style.setProperty("--ry", (x * 6).toFixed(2) + "deg");
-        shelf.style.setProperty("--rx", (-y * 4).toFixed(2) + "deg");
+        shelf.style.setProperty("--ry", (x * 3).toFixed(2) + "deg");
+        shelf.style.setProperty("--rx", (-y * 2).toFixed(2) + "deg");
       });
     });
     stage.parentElement.addEventListener("pointerleave", function () {
@@ -84,15 +84,17 @@
   /* Listings rail */
   var L = [
     ["Invoicely", "Next.js, Postgres", "JKUTrJ4vK00", "live", "Live"],
-    ["Trailmate", "React Native", "nOY38cJyZaA", "live", "Live"],
-    ["Landing kit", "Astro template", "U6L073YlbMo", "sale", "$120"],
+    ["Trailmate", "React Native", "v-FOvoL3onk", "live", "Live"],
+    ["Landing kit", "Astro template", "9H0ZA1oPsYE", "sale", "$120"],
     ["Pixel CRM", "Laravel", "zXA0jx1vrVk", "offer", "Taking offers"],
-    ["Northline Studio", "Webflow site", "Ylk5n_nd9dA", "sale", "$850"],
+    ["Northline Studio", "Portfolio site", "KiEiI2b9GkU", "sale", "$850"],
     ["Pulse", "Flutter", "s_YxJc7cdqc", "live", "Live"],
     ["Quanta UI", "Design system", "_x335IZXxfc", "sale", "$60"],
     ["Auth starter", "Node, TypeScript", "xrVDYZRGdw4", "sale", "$45"],
     ["Fitwise", "Swift, Kotlin", "rIC8rWEe7cs", "live", "Live"],
-    ["Brightside", "Responsive site", "z41dNJVqSxo", "offer", "Taking offers"]
+    ["Brightside", "Shopify store", "OGOWDVLbMSc", "offer", "Taking offers"],
+    ["Shipyard CLI", "Go", "1fhzUGpPk5I", "live", "Live"],
+    ["Hirewell", "Vue, Django", "phS1wAgXOQI", "sale", "$1,400"]
   ];
   var rail = $("#rail");
   if (rail) {
@@ -104,40 +106,107 @@
     rail.innerHTML = html;
   }
 
-  /* Countdown to early access */
-  var LAUNCH = new Date("2027-02-01T09:00:00+05:30").getTime();
+  /* Launch: early access opens 15 days from 15 December 2026 */
+  var LAUNCH = new Date("2026-12-30T09:00:00+05:30").getTime();
   var pad = function (n) { return String(n).padStart(2, "0"); };
   var cd = { d: $("#cd-d"), h: $("#cd-h"), m: $("#cd-m"), s: $("#cd-s") };
+  var statusText = $("#status-text");
   function tick() {
     var q = Math.max(0, Math.floor((LAUNCH - Date.now()) / 1000));
-    cd.d.textContent = pad(Math.floor(q / 86400)); cd.h.textContent = pad(Math.floor(q % 86400 / 3600));
-    cd.m.textContent = pad(Math.floor(q % 3600 / 60)); cd.s.textContent = pad(q % 60);
+    if (cd.d) {
+      cd.d.textContent = pad(Math.floor(q / 86400)); cd.h.textContent = pad(Math.floor(q % 86400 / 3600));
+      cd.m.textContent = pad(Math.floor(q % 3600 / 60)); cd.s.textContent = pad(q % 60);
+    }
+    if (statusText) {
+      var days = Math.floor(q / 86400);
+      statusText.textContent = q <= 0 ? "Early access is open" : days < 1 ? "Early access opens today" : days === 1 ? "Early access opens tomorrow" : "Early access opens in " + days + " days, on 30 December";
+    }
   }
-  if (cd.d) { tick(); setInterval(tick, 1000); }
+  tick(); setInterval(tick, 1000);
+
+  /* Live handle: the window's address bar and profile follow what is typed */
+  var liveEls = $$("[data-handle-live]"), initial = $("[data-initial]"), win = $("#win");
+  var heroHandle = $("#hero-handle"), typingTimer;
+  var clean = function (v) { return String(v || "").trim().replace(/^@/, "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30); };
+  function mirror(v) {
+    var h = clean(v) || "yourname";
+    liveEls.forEach(function (el) { el.textContent = h; });
+    if (initial) {
+      var c = h === "yourname" ? "Y" : h.charAt(0).toUpperCase();
+      if (initial.textContent !== c) { initial.textContent = c; initial.classList.remove("bump"); void initial.offsetWidth; initial.classList.add("bump"); }
+    }
+  }
+  $$('input[name="handle"]').forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      var c = inp.value.replace(/[^a-zA-Z0-9_@-]/g, "");
+      if (c !== inp.value) inp.value = c;
+      mirror(inp.value);
+      if (win) { win.classList.add("typing"); clearTimeout(typingTimer); typingTimer = setTimeout(function () { win.classList.remove("typing"); }, 900); }
+    });
+  });
 
   /* Waitlist */
   var ENDPOINT = window.DEVSHELF_WAITLIST_ENDPOINT || "/api/waitlist";
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var HANDLE = /^[a-z0-9][a-z0-9_-]{2,29}$/;
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var tick_svg = '<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#15995a"/><path d="M10 17.5l4.5 4.5L24 12.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CK = '<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function burst(el) {
+    if (reduced) return;
+    var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var colors = ["rgba(52,209,127,.85)", "rgba(201,242,218,.9)", "rgba(18,150,86,.8)", "rgba(243,178,63,.75)", "rgba(140,190,255,.75)"];
+    for (var i = 0; i < 22; i++) {
+      var s = document.createElement("span"), a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 110;
+      s.className = "spark";
+      s.style.left = cx + (Math.random() - .5) * r.width * .6 + "px"; s.style.top = cy + "px";
+      s.style.setProperty("--s", 6 + Math.random() * 14 + "px");
+      s.style.setProperty("--c", colors[i % colors.length]);
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d - 30 + "px");
+      s.style.animationDelay = Math.random() * 0.12 + "s";
+      document.body.appendChild(s);
+      s.addEventListener("animationend", function () { this.remove(); });
+    }
+  }
 
   function showDone(form, data, quiet) {
-    var title = data.already ? "You are already on the waitlist." : "Added to the waitlist.";
+    var title = data.already ? "You are already on the waitlist" : "Joined the waitlist";
     var body = "We will notify you at " + esc(data.email) + " when early access opens";
-    body += data.handle ? ", and devshelf.in/" + esc(data.handle) + " is held for you." : ".";
+    body += data.handle ? ". devshelf.in/" + esc(data.handle) + " is held for you." : ".";
     var box = document.createElement("div");
     box.className = "done"; box.setAttribute("role", "status"); box.tabIndex = -1;
-    box.innerHTML = tick_svg + "<div><b>" + title + "</b><p>" + body + "</p></div>";
+    box.innerHTML = CK + "<div><b>" + title + "</b><p>" + body + "</p></div>";
     form.replaceWith(box); if (!quiet) box.focus({ preventScroll: true });
+    if (data.handle) mirror(data.handle);
   }
 
   $$("form[data-waitlist]").forEach(function (form) {
     var msg = $(".msg", form), btn = $("button[type=submit]", form), label = btn.querySelector("span").textContent;
-    var email = form.elements.email, handle = form.elements.handle;
+    var email = form.elements.email, handle = form.elements.handle, claim = $(".claim", form), joined = false;
+    function setStep(n) {
+      if (!claim) return;
+      claim.setAttribute("data-step", n);
+      var chip = $("[data-handle-chip]", form);
+      if (chip) chip.textContent = clean(handle.value) || "skip";
+      var chipBtn = $(".handle-chip", form); if (chipBtn) chipBtn.hidden = !clean(handle.value);
+      setTimeout(function () { (n === 2 ? email : handle).focus(); }, reduced ? 0 : 260);
+    }
     function fail(text, field) {
       msg.textContent = text; msg.className = "msg err";
-      if (field) { field.setAttribute("aria-invalid", "true"); (field.closest(".inp") || field).setAttribute("aria-invalid", "true"); field.focus(); }
+      if (field) {
+        if (claim && field === handle) setStep(1);
+        field.setAttribute("aria-invalid", "true"); (field.closest(".inp") || field).setAttribute("aria-invalid", "true"); field.focus();
+      }
     }
+    function nextStep() {
+      var hd = clean(handle.value);
+      if (hd && !HANDLE.test(hd)) return fail("Handles use 3 to 30 letters, numbers, dashes or underscores.", handle);
+      msg.textContent = ""; msg.className = "msg"; setStep(2);
+    }
+    var next = $("[data-next]", form), back = $("[data-back]", form);
+    if (next) next.addEventListener("click", nextStep);
+    if (back) back.addEventListener("click", function () { setStep(1); });
+
     form.addEventListener("input", function (e) {
       e.target.removeAttribute("aria-invalid");
       var w = e.target.closest(".inp"); if (w) w.removeAttribute("aria-invalid");
@@ -145,10 +214,11 @@
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (claim && claim.getAttribute("data-step") !== "2") return nextStep();
       var em = email.value.trim().toLowerCase();
-      var hd = handle ? handle.value.trim().replace(/^@/, "").toLowerCase() : "";
+      var hd = handle ? clean(handle.value) : "";
       if (!EMAIL.test(em)) return fail("Enter an email address like you@domain.dev.", email);
-      if (hd && !/^[a-z0-9][a-z0-9_-]{2,29}$/.test(hd)) return fail("Handles use 3 to 30 letters, numbers, dashes or underscores.", handle);
+      if (hd && !HANDLE.test(hd)) return fail("Handles use 3 to 30 letters, numbers, dashes or underscores.", handle);
       var role = form.elements.role ? (form.elements.role.value || "developer") : "developer";
       var payload = { email: em, handle: hd || null, role: role, source: form.elements.source ? form.elements.source.value : "", company: form.elements.company ? form.elements.company.value : "" };
       btn.disabled = true; btn.querySelector("span").textContent = "Joining…"; msg.textContent = ""; msg.className = "msg";
@@ -156,8 +226,14 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
         .then(function (res) {
           if (res.ok) {
-            try { localStorage.setItem("devshelf-waitlist", JSON.stringify({ email: em, handle: res.j.handle || null })); } catch (_) {}
-            return showDone(form, { email: em, handle: res.j.handle || null, already: res.j.status === "already" });
+            joined = true;
+            var data = { email: em, handle: res.j.handle || null, already: res.j.status === "already" };
+            try { localStorage.setItem("devshelf-waitlist", JSON.stringify({ email: em, handle: data.handle })); } catch (_) {}
+            btn.disabled = false; btn.classList.add("joined");
+            btn.querySelector("span").innerHTML = CK + (data.already ? "Already on the waitlist" : "Joined the waitlist");
+            burst(btn);
+            setTimeout(function () { showDone(form, data); }, reduced ? 0 : 1300);
+            return;
           }
           if (res.j.error === "handle_taken") return fail("devshelf.in/" + hd + " is already reserved. Try another handle.", handle);
           if (res.j.error === "invalid_email") return fail("Enter an email address like you@domain.dev.", email);
@@ -165,7 +241,7 @@
           fail("The waitlist could not save your email right now. Try again in a minute.");
         })
         .catch(function () { fail("Could not reach the waitlist. Check your connection and try again."); })
-        .then(function () { if (btn.isConnected) { btn.disabled = false; btn.querySelector("span").textContent = label; } });
+        .then(function () { if (!joined && btn.isConnected) { btn.disabled = false; btn.querySelector("span").textContent = label; } });
     });
   });
 

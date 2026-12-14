@@ -38,37 +38,59 @@
 <!-- HERO -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-copy">
-    <p class="status"><span class="pulse" aria-hidden="true"></span>Early access opens 1 February 2027</p>
+    <p class="status"><span class="pulse" aria-hidden="true"></span><span id="status-text">Early access opens 30 December 2026</span></p>
     <h1 id="hero-title">Put your work<br>on the shelf.</h1>
     <p class="lead">devShelf is one page for everything you have shipped. Show live projects, get hired from proof instead of promises, and buy or sell the websites and apps developers build.</p>
 
-    <form class="wl wl-hero" data-waitlist novalidate>
-      <label class="sr" for="hero-email">Email address</label>
-      <div class="field glass">
-        <input id="hero-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@domain.dev" required>
+    <form class="wl wl-hero" data-waitlist data-steps novalidate>
+      <div class="field glass claim" data-step="1">
+        <div class="step step-1">
+          <label class="pre" for="hero-handle">devshelf.in/</label>
+          <input id="hero-handle" name="handle" autocomplete="username" placeholder="yourname" maxlength="30" spellcheck="false" autocapitalize="none" aria-describedby="hero-hint">
+          <button class="btn btn-green" type="button" data-next><span>Claim my shelf</span></button>
+        </div>
+        <div class="step step-2">
+          <button class="handle-chip" type="button" data-back aria-label="Change handle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-handle-chip>yourname</span></button>
+          <label class="sr" for="hero-email">Email address</label>
+          <input id="hero-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email">
+          <button class="btn btn-green" type="submit"><span>Join the waitlist</span></button>
+        </div>
         <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="role" value="developer">
         <input type="hidden" name="source" value="hero">
-        <button class="btn btn-green" type="submit"><span>Join the waitlist</span></button>
       </div>
       <p class="msg" role="status" aria-live="polite"></p>
     </form>
-    <p class="fine">Free for developers. One email when early access opens, nothing else.</p>
+    <p class="fine" id="hero-hint">Pick a handle, then add your email. Free for developers.</p>
   </div>
 
-  <!-- The shelf -->
-  <div class="shelf-stage" aria-hidden="true">
-    <div class="shelf" id="shelf">
-      <figure class="item it-1"><div class="screen"><img src="assets/img/JKUTrJ4vK00.jpg" alt="" width="1400" height="933" fetchpriority="high"></div><figcaption><b>Invoicely</b><span>Next.js, Postgres</span><em class="tag live">Live</em></figcaption></figure>
-      <figure class="item it-2 phone"><div class="screen"><img src="assets/img/nOY38cJyZaA.jpg" alt="" width="1400" height="1050"></div><figcaption><b>Trailmate</b><span>React Native</span><em class="tag live">Live</em></figcaption></figure>
-      <figure class="item it-3 big"><div class="screen"><img src="assets/img/U6L073YlbMo.jpg" alt="" width="1400" height="700"></div><figcaption><b>Landing kit</b><span>Astro template</span><em class="tag sale">$120</em></figcaption></figure>
-      <figure class="item it-4"><div class="screen"><img src="assets/img/zXA0jx1vrVk.jpg" alt="" width="1400" height="933"></div><figcaption><b>Pixel CRM</b><span>Laravel</span><em class="tag offer">Taking offers</em></figcaption></figure>
-      <figure class="item it-5 phone"><div class="screen"><img src="assets/img/s_YxJc7cdqc.jpg" alt="" width="1400" height="933"></div><figcaption><b>Pulse</b><span>Flutter</span><em class="tag live">Live</em></figcaption></figure>
-      <div class="plank"><span class="plank-top"></span><span class="plank-edge"></span></div>
+  <!-- A shelf page in a glass window; its address follows the handle being typed -->
+  <div class="stage" aria-hidden="true">
+    <div class="win" id="win">
+      <div class="win-bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="addr"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10V8a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>devshelf.in/<b data-handle-live>yourname</b></span>
+        <span class="win-pad"></span>
+      </div>
+      <div class="win-body">
+        <div class="prof">
+          <span class="avatar" data-initial>Y</span>
+          <div class="prof-id"><b>@<span data-handle-live>yourname</span></b><small>Full-stack developer, Hyderabad</small></div>
+          <span class="open">Open to work</span>
+          <span class="fake-btn">Hire me</span>
+        </div>
+        <div class="shelf" id="shelf">
+          <figure class="item it-1"><div class="screen"><img src="assets/img/JKUTrJ4vK00.jpg" alt="" width="1400" height="933" fetchpriority="high"></div><figcaption><b>Invoicely</b><span>Next.js</span><em class="tag live">Live</em></figcaption></figure>
+          <figure class="item it-2 phone"><div class="screen"><img src="assets/img/v-FOvoL3onk.jpg" alt="" width="1400" height="2100"></div><figcaption><b>Trailmate</b><em class="tag live">Live</em></figcaption></figure>
+          <figure class="item it-3 big"><div class="screen"><img src="assets/img/9H0ZA1oPsYE.jpg" alt="" width="1400" height="933"></div><figcaption><b>Landing kit</b><span>Astro template</span><em class="tag sale">$120</em></figcaption></figure>
+          <figure class="item it-4"><div class="screen"><img src="assets/img/zXA0jx1vrVk.jpg" alt="" width="1400" height="933"></div><figcaption><b>Pixel CRM</b><span>Laravel</span><em class="tag offer">Offers</em></figcaption></figure>
+          <figure class="item it-5 phone"><div class="screen"><img src="assets/img/s_YxJc7cdqc.jpg" alt="" width="1400" height="933"></div><figcaption><b>Pulse</b><em class="tag live">Live</em></figcaption></figure>
+          <div class="plank"><span class="plank-top"></span><span class="plank-edge"></span></div>
+        </div>
+      </div>
     </div>
-    <div class="floor"></div>
-    <div class="note note-a glass"><small>Recruiter at Northwind</small><b>Interview request</b><span>Opened Invoicely and liked the billing flow. Free this week?</span></div>
-    <div class="note note-b glass"><small>Marketplace</small><b>Request to buy</b><span>Landing kit, offer of $120</span></div>
+    <div class="note note-a glass"><span class="note-ic ic-mail"></span><div><small>Recruiter at Northwind</small><b>Interview request</b><span>Opened Invoicely and liked the billing flow. Free this week?</span></div></div>
+    <div class="note note-b glass"><span class="note-ic ic-tag"></span><div><small>Marketplace</small><b>Request to buy</b><span>Landing kit, offer of $120</span></div></div>
   </div>
 </section>
 
@@ -110,7 +132,7 @@
             <li><b>Talk directly</b>Interview requests land in your inbox on devShelf. No middlemen.</li>
           </ul>
         </div>
-        <div class="panel-shot"><img src="assets/img/6Pa7l0unTAY.jpg" alt="A laptop on an office desk showing a company website" loading="lazy" width="1400" height="1050"></div>
+        <div class="panel-shot"><img src="assets/img/phS1wAgXOQI.jpg" alt="A hiring dashboard showing application trends and key metrics" loading="lazy" width="1400" height="637"></div>
       </div>
 
       <div class="panel" role="tabpanel" id="p-trade" aria-labelledby="t-trade" hidden>
@@ -134,7 +156,7 @@
             <li><b>Launch together</b>Ship it, then put it on both of your shelves.</li>
           </ul>
         </div>
-        <div class="panel-shot"><img src="assets/img/weRQAu9TA-A.jpg" alt="Mobile app screens laid out side by side" loading="lazy" width="1400" height="933"></div>
+        <div class="panel-shot"><img src="assets/img/eveI7MOcSmw.jpg" alt="A developer working on a web app dashboard on a laptop" loading="lazy" width="1400" height="933"></div>
       </div>
     </div>
   </div>
@@ -187,7 +209,7 @@
   <div class="wrap narrow">
     <h2 id="faq-title">Questions</h2>
     <details><summary>What is devShelf?</summary><p>A developer-first platform to showcase live projects, get hired from proven work, buy or sell websites and projects, and find people to build with.</p></details>
-    <details><summary>When does it launch?</summary><p>Early access opens on 1 February 2027. Everyone on the waitlist gets an email that day, in the order they joined.</p></details>
+    <details><summary>When does it launch?</summary><p>Early access opens on 30 December 2026, 15 days from now. Everyone on the waitlist gets an email that day, in the order they joined.</p></details>
     <details><summary>Is it free?</summary><p>Creating a profile and showcasing projects is free for developers.</p></details>
     <details><summary>How do buying and selling work?</summary><p>Sellers list a website, app, template or codebase with a price or open to offers. Buyers buy it outright or send a request to buy, then talk to the owner on devShelf.</p></details>
     <details><summary>I am a recruiter. Can I join?</summary><p>Yes. Pick “Recruiter” when you join the waitlist and we will set you up with search when early access opens.</p></details>

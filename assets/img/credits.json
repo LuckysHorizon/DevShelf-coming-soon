@@ -12,12 +12,6 @@
   "photo_url": "https://unsplash.com/photos/laptop-computer-on-glass-top-table-hpjSkU2UYSU"
  },
  {
-  "id": "nOY38cJyZaA",
-  "author": "Faiz Rhm",
-  "author_url": "https://unsplash.com/@faiz_rhm",
-  "photo_url": "https://unsplash.com/photos/mobile-app-interface-design-with-map-and-social-feed-nOY38cJyZaA"
- },
- {
   "id": "jczSZ-L8rh8",
   "author": "Detail .co",
   "author_url": "https://unsplash.com/@detailvideo",
@@ -36,24 +30,6 @@
   "photo_url": "https://unsplash.com/photos/tablet-project-management-board-workspace-zXA0jx1vrVk"
  },
  {
-  "id": "Ylk5n_nd9dA",
-  "author": "Pankaj Patel",
-  "author_url": "https://unsplash.com/@pankajpatel",
-  "photo_url": "https://unsplash.com/photos/computer-screen-displaying-website-home-page-Ylk5n_nd9dA"
- },
- {
-  "id": "U6L073YlbMo",
-  "author": "Team Nocoloco",
-  "author_url": "https://unsplash.com/@teamnocoloco",
-  "photo_url": "https://unsplash.com/photos/a-screenshot-of-a-computer-screen-with-a-web-page-on-it-U6L073YlbMo"
- },
- {
-  "id": "z41dNJVqSxo",
-  "author": "Team Nocoloco",
-  "author_url": "https://unsplash.com/@teamnocoloco",
-  "photo_url": "https://unsplash.com/photos/a-computer-screen-with-a-phone-and-a-tablet-z41dNJVqSxo"
- },
- {
   "id": "_x335IZXxfc",
   "author": "Balázs Kétyi",
   "author_url": "https://unsplash.com/@balazsketyi",
@@ -66,12 +42,6 @@
   "photo_url": "https://unsplash.com/photos/macbook-pro-showing-programming-language-xrVDYZRGdw4"
  },
  {
-  "id": "weRQAu9TA-A",
-  "author": "Hal Gatewood",
-  "author_url": "https://unsplash.com/@halacious",
-  "photo_url": "https://unsplash.com/photos/illustration-of-smartphone-application-screenshots-weRQAu9TA-A"
- },
- {
   "id": "rIC8rWEe7cs",
   "author": "Andrey Matveev",
   "author_url": "https://unsplash.com/@zelebb",
@@ -82,5 +52,47 @@
   "author": "Zulfugar Karimov",
   "author_url": "https://unsplash.com/@zulfugarkarimov",
   "photo_url": "https://unsplash.com/photos/hand-holding-smartphone-displaying-a-health-application-s_YxJc7cdqc"
+ },
+ {
+  "id": "v-FOvoL3onk",
+  "author": "Fahim Muntashir",
+  "author_url": "https://unsplash.com/@f12r",
+  "photo_url": "https://unsplash.com/photos/a-person-holding-a-cell-phone-in-front-of-a-laptop-v-FOvoL3onk"
+ },
+ {
+  "id": "9H0ZA1oPsYE",
+  "author": "Le Buzz Studio",
+  "author_url": "https://unsplash.com/@le_buzz",
+  "photo_url": "https://unsplash.com/photos/macbook-pro-on-brown-wooden-table-9H0ZA1oPsYE"
+ },
+ {
+  "id": "OGOWDVLbMSc",
+  "author": "Campaign Creators",
+  "author_url": "https://unsplash.com/@campaign_creators",
+  "photo_url": "https://unsplash.com/photos/person-using-macbook-pro-OGOWDVLbMSc"
+ },
+ {
+  "id": "KiEiI2b9GkU",
+  "author": "Le Buzz Studio",
+  "author_url": "https://unsplash.com/@le_buzz",
+  "photo_url": "https://unsplash.com/photos/macbook-pro-on-top-of-brown-wooden-table-during-daytime-KiEiI2b9GkU"
+ },
+ {
+  "id": "eveI7MOcSmw",
+  "author": "Myriam Jessier",
+  "author_url": "https://unsplash.com/@mjessier",
+  "photo_url": "https://unsplash.com/photos/person-using-macbook-pro-on-black-table-eveI7MOcSmw"
+ },
+ {
+  "id": "phS1wAgXOQI",
+  "author": "prashant hiremath",
+  "author_url": "https://unsplash.com/@prashantbh13",
+  "photo_url": "https://unsplash.com/photos/employer-dashboard-showing-application-trends-and-key-metrics-phS1wAgXOQI"
+ },
+ {
+  "id": "1fhzUGpPk5I",
+  "author": "JEFERSON DA PAULINO",
+  "author_url": "https://unsplash.com/@jeffersonjsp",
+  "photo_url": "https://unsplash.com/photos/dark-workspace-with-laptop-monitor-displaying-code-and-plant-1fhzUGpPk5I"
  }
 ]
