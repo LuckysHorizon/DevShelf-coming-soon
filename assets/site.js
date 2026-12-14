@@ -83,25 +83,25 @@
 
   /* Listings rail */
   var L = [
-    ["Invoicely", "Next.js, Postgres", "JKUTrJ4vK00", "live", "Live"],
-    ["Trailmate", "React Native", "v-FOvoL3onk", "live", "Live"],
-    ["Landing kit", "Astro template", "9H0ZA1oPsYE", "sale", "$120"],
-    ["Pixel CRM", "Laravel", "zXA0jx1vrVk", "offer", "Taking offers"],
-    ["Northline Studio", "Portfolio site", "KiEiI2b9GkU", "sale", "$850"],
-    ["Pulse", "Flutter", "s_YxJc7cdqc", "live", "Live"],
-    ["Quanta UI", "Design system", "_x335IZXxfc", "sale", "$60"],
-    ["Auth starter", "Node, TypeScript", "xrVDYZRGdw4", "sale", "$45"],
-    ["Fitwise", "Swift, Kotlin", "rIC8rWEe7cs", "live", "Live"],
-    ["Brightside", "Shopify store", "OGOWDVLbMSc", "offer", "Taking offers"],
-    ["Shipyard CLI", "Go", "1fhzUGpPk5I", "live", "Live"],
-    ["Hirewell", "Vue, Django", "phS1wAgXOQI", "sale", "$1,400"]
+    ["TravelBilling", "AI billing for travel agencies", "travelbilling.png", "SaaS"],
+    ["TravelMind", "Trips planned by AI agents", "travelmind.png", "AI"],
+    ["Hyperswitch", "Open source payments", "hyperswitch.png", "Open source"],
+    ["ChronoTask", "Task planner landing page", "chronotask.webp", "Productivity"],
+    ["Codera", "Fleet tracking landing page", "codera.webp", "Logistics"],
+    ["Redacted", "Client churn analytics", "redacted.webp", "Analytics"],
+    ["Twinkle.ai", "Build apps from a prompt", "twinkle-ideas.webp", "AI"],
+    ["PeakHealth", "Find a care provider", "peakhealth.webp", "Health"],
+    ["Twinkle Sales", "AI sales agents", "twinkle-sales.webp", "AI"],
+    ["Marketeam", "Hire marketing talent", "marketeam.webp", "Marketing"],
+    ["Olympus", "Trade global markets", "olympus.webp", "Fintech"],
+    ["Jevi", "Supplement storefront", "jevi.webp", "E-commerce"]
   ];
   var rail = $("#rail");
   if (rail) {
     var html = "";
     for (var k = 0; k < 2; k++) L.forEach(function (p) {
-      html += '<article class="card"><div class="ph"><img src="assets/img/' + p[2] + '.jpg" alt="" loading="lazy" width="1400" height="933"></div>' +
-        '<div class="meta"><div><b>' + p[0] + '</b><small>' + p[1] + '</small></div><em class="tag ' + p[3] + '">' + p[4] + '</em></div></article>';
+      html += '<article class="card"><div class="ph"><img src="assets/shots/' + p[2] + '" alt="" loading="lazy"></div>' +
+        '<div class="meta"><div><b>' + p[0] + '</b><small>' + p[1] + '</small></div><em class="tag">' + p[3] + '</em></div></article>';
     });
     rail.innerHTML = html;
   }

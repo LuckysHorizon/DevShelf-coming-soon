@@ -8,7 +8,7 @@ Static HTML/CSS/JS with one serverless function for the waitlist.
 index.html            page
 assets/site.css       styles
 assets/site.js        tabs, listings rail, countdown, waitlist form
-assets/img/           project photos (Unsplash, see credits.json)
+assets/shots/         landing page shots shown as example projects
 api/waitlist.js       POST /api/waitlist (Vercel function)
 supabase/schema.sql   waitlist table
 ```
@@ -36,7 +36,3 @@ To host the page somewhere else, deploy the function anywhere and point the page
 ```
 npx vercel dev
 ```
-
-## Credits
-
-Project photos are from [Unsplash](https://unsplash.com) under the Unsplash License. Photographers are listed in `assets/img/credits.json`.
