@@ -25,18 +25,21 @@ const showOnPlate = i => {
   plateKind.textContent = PROJECTS[i].kind;
 };
 
+// Cards grow with the window. The carousel is as tall as its cards need, and the
+// shorter .ring box crops it, so page bottoms fade into the satin instead of shrinking the cards.
+const cardFor = w => (w <= 640 ? 230 : Math.round(Math.min(820, Math.max(400, w * 0.31))));
 function Ring() {
-  const query = "(max-width: 640px)";
-  const [small, setSmall] = useState(() => window.matchMedia(query).matches);
+  const [cardWidth, setCardWidth] = useState(() => cardFor(window.innerWidth));
   useEffect(() => {
-    const m = window.matchMedia(query), on = () => setSmall(m.matches);
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
+    const on = () => setCardWidth(cardFor(window.innerWidth));
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
   }, []);
+  const small = cardWidth < 400;
   return (
     <CircularCarousel
       items={RING} preset="panorama" intro="rise" aspectRatio={4 / 3}
-      cardWidth={small ? 230 : 400} gap={small ? 14 : 26} cornerRadius={small ? 12 : 18}
+      cardWidth={cardWidth} style={{ height: Math.round(cardWidth * 0.75 * 1.1) }} gap={small ? 14 : 28} cornerRadius={small ? 12 : 18}
       speed={5} parallax={0.25} stretch={0.2} depthFade={0.25} fadeColor="#012c21"
       onChange={showOnPlate}
     />
