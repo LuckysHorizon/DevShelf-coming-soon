@@ -1,3 +1,5 @@
+import { LAUNCH } from "./launch.js";
+
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -6,7 +8,11 @@
 
   /* Header border on scroll */
   var top = $(".top");
-  var onScroll = function () { top.classList.toggle("scrolled", window.scrollY > 8); };
+  var ring = $("#ring");
+  var onScroll = function () {
+    top.classList.toggle("scrolled", window.scrollY > 8);
+    top.classList.toggle("on-silk", window.scrollY < ring.offsetTop - 90);
+  };
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   /* "Join the waitlist" in the header: scroll and focus the email field */
@@ -31,25 +37,6 @@
     b.appendChild(s);
     s.addEventListener("animationend", function () { s.remove(); });
   });
-
-  /* Shelf tilt follows the pointer */
-  var shelf = $("#win");
-  if (shelf && !reduced && window.matchMedia("(pointer:fine)").matches) {
-    var stage = shelf.parentElement, raf = 0;
-    stage.parentElement.addEventListener("pointermove", function (e) {
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        raf = 0;
-        var r = stage.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        shelf.style.setProperty("--ry", (x * 3).toFixed(2) + "deg");
-        shelf.style.setProperty("--rx", (-y * 2).toFixed(2) + "deg");
-      });
-    });
-    stage.parentElement.addEventListener("pointerleave", function () {
-      shelf.style.setProperty("--ry", "0deg"); shelf.style.setProperty("--rx", "0deg");
-    });
-  }
 
   /* Tabs */
   var tabs = $$('[role="tab"]'), glide = $(".tab-glide");
@@ -81,67 +68,29 @@
     if (document.fonts) document.fonts.ready.then(place);
   }
 
-  /* Listings rail */
-  var L = [
-    ["TravelBilling", "AI billing for travel agencies", "travelbilling.png", "SaaS"],
-    ["TravelMind", "Trips planned by AI agents", "travelmind.png", "AI"],
-    ["Hyperswitch", "Open source payments", "hyperswitch.png", "Open source"],
-    ["ChronoTask", "Task planner landing page", "chronotask.webp", "Productivity"],
-    ["Codera", "Fleet tracking landing page", "codera.webp", "Logistics"],
-    ["Redacted", "Client churn analytics", "redacted.webp", "Analytics"],
-    ["Twinkle.ai", "Build apps from a prompt", "twinkle-ideas.webp", "AI"],
-    ["PeakHealth", "Find a care provider", "peakhealth.webp", "Health"],
-    ["Twinkle Sales", "AI sales agents", "twinkle-sales.webp", "AI"],
-    ["Marketeam", "Hire marketing talent", "marketeam.webp", "Marketing"],
-    ["Olympus", "Trade global markets", "olympus.webp", "Fintech"],
-    ["Jevi", "Supplement storefront", "jevi.webp", "E-commerce"]
-  ];
-  var rail = $("#rail");
-  if (rail) {
-    var html = "";
-    for (var k = 0; k < 2; k++) L.forEach(function (p) {
-      html += '<article class="card"><div class="ph"><img src="assets/shots/' + p[2] + '" alt="" loading="lazy"></div>' +
-        '<div class="meta"><div><b>' + p[0] + '</b><small>' + p[1] + '</small></div><em class="tag">' + p[3] + '</em></div></article>';
-    });
-    rail.innerHTML = html;
-  }
-
-  /* Launch: early access opens 15 days from 15 December 2026 */
-  var LAUNCH = new Date("2026-12-30T09:00:00+05:30").getTime();
-  var pad = function (n) { return String(n).padStart(2, "0"); };
-  var cd = { d: $("#cd-d"), h: $("#cd-h"), m: $("#cd-m"), s: $("#cd-s") };
+  /* Status line counts whole days to early access */
   var statusText = $("#status-text");
   function tick() {
     var q = Math.max(0, Math.floor((LAUNCH - Date.now()) / 1000));
-    if (cd.d) {
-      cd.d.textContent = pad(Math.floor(q / 86400)); cd.h.textContent = pad(Math.floor(q % 86400 / 3600));
-      cd.m.textContent = pad(Math.floor(q % 3600 / 60)); cd.s.textContent = pad(q % 60);
-    }
-    if (statusText) {
-      var days = Math.floor(q / 86400);
-      statusText.textContent = q <= 0 ? "Early access is open" : days < 1 ? "Early access opens today" : days === 1 ? "Early access opens tomorrow" : "Early access opens in " + days + " days, on 30 December";
-    }
+    var day = function (ms) { return Math.floor((ms + 19800000) / 86400000); }; // calendar days in India
+    var days = day(LAUNCH) - day(Date.now());
+    statusText.innerHTML = q <= 0 ? "Early access is open" : days < 1 ? "Early access opens today" : days === 1 ? "Early access opens tomorrow" : "Early access opens in " + days + " days<i>, on 30 December</i>";
   }
-  tick(); setInterval(tick, 1000);
+  tick(); setInterval(tick, 60000);
 
-  /* Live handle: the window's address bar and profile follow what is typed */
-  var liveEls = $$("[data-handle-live]"), initial = $("[data-initial]"), win = $("#win");
-  var heroHandle = $("#hero-handle"), typingTimer;
+  /* Live handle: the nameplate on the shelf follows what is typed */
+  var liveEls = $$("[data-handle-live]"), ledge = $("#ledge"), typingTimer;
   var clean = function (v) { return String(v || "").trim().replace(/^@/, "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30); };
   function mirror(v) {
     var h = clean(v) || "yourname";
     liveEls.forEach(function (el) { el.textContent = h; });
-    if (initial) {
-      var c = h === "yourname" ? "Y" : h.charAt(0).toUpperCase();
-      if (initial.textContent !== c) { initial.textContent = c; initial.classList.remove("bump"); void initial.offsetWidth; initial.classList.add("bump"); }
-    }
   }
   $$('input[name="handle"]').forEach(function (inp) {
     inp.addEventListener("input", function () {
       var c = inp.value.replace(/[^a-zA-Z0-9_@-]/g, "");
       if (c !== inp.value) inp.value = c;
       mirror(inp.value);
-      if (win) { win.classList.add("typing"); clearTimeout(typingTimer); typingTimer = setTimeout(function () { win.classList.remove("typing"); }, 900); }
+      ledge.classList.add("typing"); clearTimeout(typingTimer); typingTimer = setTimeout(function () { ledge.classList.remove("typing"); }, 900);
     });
   });
 

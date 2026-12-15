@@ -5,21 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>devShelf · Showcase, hire, trade and build with developers</title>
 <meta name="description" content="devShelf is the developer-first home for live projects. Showcase your work, get hired from proof, buy or sell websites and projects, and find collaborators. Join the waitlist.">
-<meta name="theme-color" content="#eaf0eb">
+<meta name="theme-color" content="#0b6b42">
 <meta property="og:title" content="devShelf: put your work on the shelf">
 <meta property="og:description" content="Showcase live projects, get hired from proof, and buy or sell what developers build. Early access opens soon.">
-<meta property="og:image" content="assets/shots/travelbilling.png">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://devshelf.in/shots/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
+<header class="top on-silk">
   <div class="wrap nav">
     <a class="logo" href="#main" aria-label="devShelf home">
       <svg class="logo-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>devShelf<span class="logo-dot">.</span>
@@ -37,10 +36,11 @@
 
 <!-- HERO -->
 <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" id="silk" aria-hidden="true"></div>
   <div class="wrap hero-copy">
     <p class="status"><span class="pulse" aria-hidden="true"></span><span id="status-text">Early access opens 30 December 2026</span></p>
-    <h1 id="hero-title">Put your work<br>on the shelf.</h1>
-    <p class="lead">devShelf is one page for everything you have shipped. Show live projects, get hired from proof instead of promises, and buy or sell the websites and apps developers build.</p>
+    <h1 id="hero-title">Put your work <span>on the shelf.</span></h1>
+    <p class="lead">One page for everything you have shipped. Show live projects, get hired from them, and buy or sell what developers build.</p>
 
     <form class="wl wl-hero" data-waitlist data-steps novalidate>
       <div class="field glass claim" data-step="1">
@@ -61,36 +61,16 @@
       </div>
       <p class="msg" role="status" aria-live="polite"></p>
     </form>
-    <p class="fine" id="hero-hint">Pick a handle, then add your email. Free for developers.</p>
+    <p class="fine" id="hero-hint">Pick a handle, then add your email.</p>
   </div>
 
-  <!-- A shelf page in a glass window; its address follows the handle being typed -->
-  <div class="stage" aria-hidden="true">
-    <div class="win" id="win">
-      <div class="win-bar">
-        <span class="lights"><i></i><i></i><i></i></span>
-        <span class="addr"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10V8a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>devshelf.in/<b data-handle-live>yourname</b></span>
-        <span class="win-pad"></span>
-      </div>
-      <div class="win-body">
-        <div class="prof">
-          <span class="avatar" data-initial>Y</span>
-          <div class="prof-id"><b>@<span data-handle-live>yourname</span></b><small>Full-stack developer, Hyderabad</small></div>
-          <span class="open">Open to work</span>
-          <span class="fake-btn">Hire me</span>
-        </div>
-        <div class="shelf" id="shelf">
-          <figure class="item it-1"><div class="screen"><img src="assets/shots/codera.webp" alt="" width="1024" height="768"></div><figcaption><b>Codera</b><span>Logistics</span></figcaption></figure>
-          <figure class="item it-2 phone"><div class="screen"><img src="assets/shots/olympus.webp" alt="" width="1024" height="768"></div><figcaption><b>Olympus</b><em class="tag">Fintech</em></figcaption></figure>
-          <figure class="item it-3 big"><div class="screen"><img src="assets/shots/travelbilling.png" alt="" width="1918" height="1078" fetchpriority="high"></div><figcaption><b>TravelBilling</b><span>SaaS</span></figcaption></figure>
-          <figure class="item it-4"><div class="screen"><img src="assets/shots/marketeam.webp" alt="" width="1024" height="768"></div><figcaption><b>Marketeam</b><span>Marketing</span></figcaption></figure>
-          <figure class="item it-5 phone"><div class="screen"><img src="assets/shots/jevi.webp" alt="" width="1024" height="768"></div><figcaption><b>Jevi</b><em class="tag">E-commerce</em></figcaption></figure>
-          <div class="plank"><span class="plank-top"></span><span class="plank-edge"></span></div>
-        </div>
-      </div>
+  <!-- Projects revolve behind the ledge; the nameplate follows the handle being typed -->
+  <div class="ring" id="ring"></div>
+  <div class="ledge" id="ledge" aria-hidden="true">
+    <div class="plate">
+      <span class="plate-url">devshelf.in/<b data-handle-live>yourname</b></span>
+      <span class="plate-item"><b id="plate-name">TravelBilling</b><span id="plate-kind">SaaS</span></span>
     </div>
-    <div class="note note-a glass"><span class="note-ic ic-mail"></span><div><small>Recruiter at Northwind</small><b>Interview request</b><span>Opened TravelBilling and liked the dashboard. Free this week?</span></div></div>
-    <div class="note note-b glass"><span class="note-ic ic-tag"></span><div><small>Marketplace</small><b>Request to buy</b><span>Jevi storefront, offer of $850</span></div></div>
   </div>
 </section>
 
@@ -120,7 +100,7 @@
             <li><b>Share one link</b>devshelf.in/yourname goes on your résumé, GitHub and LinkedIn.</li>
           </ul>
         </div>
-        <div class="panel-shot"><img src="assets/shots/travelbilling.png" alt="TravelBilling, a billing dashboard for travel agencies" loading="lazy" width="1918" height="1078"></div>
+        <div class="panel-shot"><img src="/shots/travelbilling.webp" alt="TravelBilling, a billing dashboard for travel agencies" loading="lazy" width="1918" height="1078"></div>
       </div>
 
       <div class="panel" role="tabpanel" id="p-hire" aria-labelledby="t-hire" hidden>
@@ -132,7 +112,7 @@
             <li><b>Talk directly</b>Interview requests land in your inbox on devShelf. No middlemen.</li>
           </ul>
         </div>
-        <div class="panel-shot"><img src="assets/shots/marketeam.webp" alt="A hiring landing page with specialist profiles orbiting a 20k+ count" loading="lazy" width="1024" height="768"></div>
+        <div class="panel-shot"><img src="/shots/marketeam.webp" alt="A hiring landing page with specialist profiles orbiting a 20k+ count" loading="lazy" width="1024" height="768"></div>
       </div>
 
       <div class="panel" role="tabpanel" id="p-trade" aria-labelledby="t-trade" hidden>
@@ -144,7 +124,7 @@
             <li><b>Get it seen</b>Listings reach developers and buyers browsing by stack.</li>
           </ul>
         </div>
-        <div class="panel-shot"><img src="assets/shots/jevi.webp" alt="Jevi, an online store landing page with a product on balanced stones" loading="lazy" width="1024" height="768"></div>
+        <div class="panel-shot"><img src="/shots/jevi.webp" alt="Jevi, an online store landing page with a product on balanced stones" loading="lazy" width="1024" height="768"></div>
       </div>
 
       <div class="panel" role="tabpanel" id="p-team" aria-labelledby="t-team" hidden>
@@ -156,7 +136,7 @@
             <li><b>Launch together</b>Ship it, then put it on both of your shelves.</li>
           </ul>
         </div>
-        <div class="panel-shot"><img src="assets/shots/travelmind.png" alt="TravelMind, a trip planner run by a team of AI agents" loading="lazy" width="1903" height="1078"></div>
+        <div class="panel-shot"><img src="/shots/travelmind.webp" alt="TravelMind, a trip planner run by a team of AI agents" loading="lazy" width="1903" height="1078"></div>
       </div>
     </div>
   </div>
@@ -177,12 +157,7 @@
     <div class="join-copy">
       <h2 id="join-title">Claim your shelf before launch.</h2>
       <p>Join the waitlist and reserve your handle. We email you once, on the day early access opens.</p>
-      <div class="count" aria-label="Time until early access">
-        <div><b id="cd-d">--</b><small>days</small></div>
-        <div><b id="cd-h">--</b><small>hours</small></div>
-        <div><b id="cd-m">--</b><small>minutes</small></div>
-        <div><b id="cd-s">--</b><small>seconds</small></div>
-      </div>
+      <div class="count" id="countdown" aria-label="Time until early access"></div>
     </div>
 
     <form class="wl wl-full" data-waitlist novalidate>
@@ -209,7 +184,7 @@
   <div class="wrap narrow">
     <h2 id="faq-title">Questions</h2>
     <details><summary>What is devShelf?</summary><p>A developer-first platform to showcase live projects, get hired from proven work, buy or sell websites and projects, and find people to build with.</p></details>
-    <details><summary>When does it launch?</summary><p>Early access opens on 30 December 2026, 15 days from now. Everyone on the waitlist gets an email that day, in the order they joined.</p></details>
+    <details><summary>When does it launch?</summary><p>Early access opens on 30 December 2026. Everyone on the waitlist gets an email that day, in the order they joined.</p></details>
     <details><summary>Is it free?</summary><p>Creating a profile and showcasing projects is free for developers.</p></details>
     <details><summary>How do buying and selling work?</summary><p>Sellers list a website, app, template or codebase with a price or open to offers. Buyers buy it outright or send a request to buy, then talk to the owner on devShelf.</p></details>
     <details><summary>I am a recruiter. Can I join?</summary><p>Yes. Pick “Recruiter” when you join the waitlist and we will set you up with search when early access opens.</p></details>
@@ -228,6 +203,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js" defer></script>
+<script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
