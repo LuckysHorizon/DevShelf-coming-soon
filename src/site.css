@@ -54,7 +54,7 @@ a{color:inherit}
 .btn:hover{box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -6px 12px rgba(0,0,0,.18),inset 0 10px 18px -8px rgba(255,255,255,.32),0 1px 2px rgba(var(--b),.3),0 20px 34px -12px rgba(var(--b),.8)}
 .btn:active{transform:scale(.96);transition-duration:.12s}
 .btn>span:not(.bubble){position:relative;z-index:2}
-.btn-green{--b:18,150,86}
+.btn-green{--b:6,122,84}
 .btn-ink{--b:11,34,24}
 .btn-sm{padding:11px 18px;font-size:15px}
 .btn-lg{padding:18px 28px;font-size:17px;width:100%}
@@ -90,10 +90,10 @@ a{color:inherit}
 .top.on-silk .btn-ink{--b:255,255,255;--c:var(--ink)}
 
 /* Hero: full-bleed satin, running up behind the header */
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:min(100svh,1080px);margin-top:-74px;padding:clamp(98px,12.5svh,128px) 0 0;color:#fff;background:#0a5f3b;overflow:hidden}
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:min(100svh,1080px);margin-top:-74px;padding:clamp(98px,12.5svh,128px) 0 0;color:#fff;background:#02402f;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:-1}
-.hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#05462b,#07573599),#075735;mix-blend-mode:lighten}
-.hero-bg::after{z-index:2;content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 50% 34%,rgba(2,44,26,.5),rgba(2,44,26,.1) 75%,transparent)}
+.hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#012c21,#023d2d);mix-blend-mode:lighten}
+.hero-bg::after{z-index:2;content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 50% 34%,rgba(0,30,22,.5),rgba(0,30,22,.1) 75%,transparent)}
 .hero-copy{text-align:center;margin-bottom:18px}
 .status{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;font-size:15px;font-weight:500;color:#dff7ea}
 .status i{font-style:normal}
@@ -153,13 +153,14 @@ h1 span{white-space:nowrap}
 /* Ring of projects, seated behind a lacquered ledge */
 .ring{position:relative;flex:1 1 250px;min-height:250px;max-height:430px;margin-top:auto;color:#fff}
 .ledge{position:relative;z-index:3;flex:0 0 66px;margin-top:-30px;display:grid;place-items:center;
-  background:linear-gradient(180deg,#f6fffa 0,#bff0d5 3px,#1fa567 9px,#0f7a49 34%,#07492b 100%);
+  background:linear-gradient(180deg,#fff6da 0,#e9cf8f 3px,#0b7a57 7px,#045a41 36%,#01382a 100%);
   box-shadow:0 -14px 30px -8px rgba(2,30,18,.55),0 30px 60px -20px rgba(4,50,31,.6)}
-.plate{display:flex;align-items:center;gap:22px;max-width:calc(100% - 32px);padding:9px 20px;border-radius:12px;font-size:15px;color:var(--ink-2);white-space:nowrap;
+/* Two equal halves, so the divider sits on the page's centre line */
+.plate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;text-align:center;width:min(500px,calc(100% - 32px));padding:10px 0;border-radius:12px;font-size:15px;color:var(--ink-2);white-space:nowrap;
   background:linear-gradient(180deg,#fff,#dcebe2);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(11,34,24,.12),0 4px 10px -3px rgba(0,20,10,.6)}
 .plate b{color:var(--ink);font-weight:600}
-.plate-url{overflow:hidden;text-overflow:ellipsis}
-.plate-item{display:flex;gap:8px;min-width:196px;padding-left:22px;border-left:1px solid rgba(11,34,24,.16)}
+.plate-url{padding:0 16px;overflow:hidden;text-overflow:ellipsis}
+.plate-item{display:flex;justify-content:center;gap:8px;padding:0 16px;border-left:1px solid rgba(11,34,24,.16)}
 .typing .plate-url b::after{content:"";display:inline-block;width:2px;height:1em;margin-left:1px;vertical-align:-2px;background:var(--green);animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
 .tag{font-style:normal;font-weight:600;font-size:12px;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#e6f0ea;color:#2c4337}
@@ -248,13 +249,15 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{margin:-6px 0 26px;color:var(--ink-2);max-width:640px}
 
 /* Footer */
-.foot{padding:110px 0 0;overflow:hidden}
+.foot{padding:110px 0 clamp(16px,3vw,40px)}
+.foot .wrap{container-type:inline-size}
 .foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--ink-2);font-size:15px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.wordmark{font:600 clamp(96px,23vw,340px)/.78 var(--display);letter-spacing:-.05em;text-align:center;margin:30px 0 -0.1em;white-space:nowrap;
+/* The word is 4.22em wide, so this always fits its container */
+.wordmark{font:600 22.6cqw/1 var(--display);letter-spacing:-.05em;text-align:center;margin:12px 0 0;white-space:nowrap;
   background:linear-gradient(180deg,#ffffff 0%,#d3ded7 55%,#b8c8be 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 rgba(11,34,24,.12))}
 
-.wordmark span{background:linear-gradient(180deg,#5ee6a0,#15995a);-webkit-background-clip:text;background-clip:text}
+.wordmark span{margin-left:.03em;background:linear-gradient(180deg,#5ee6a0,#15995a);-webkit-background-clip:text;background-clip:text}
 
 /* Responsive */
 @media (max-width:980px){
@@ -284,7 +287,7 @@ details p{margin:-6px 0 26px;color:var(--ink-2);max-width:640px}
   .claim[data-step="2"]{min-height:0}
   .ring{flex-basis:220px;min-height:220px;max-height:260px;margin-top:10px}
   .ledge{flex-basis:60px;margin-top:-22px}
-  .plate{padding:8px 14px;gap:12px;font-size:13px}.plate-item{min-width:0;padding-left:12px}.plate-item span{display:none}
+  .plate{font-size:13px}.plate-url,.plate-item{padding:0 10px}.plate-item span{display:none}
   .explore{padding-top:96px}.listings,.faq{padding-top:100px}.join-sec{padding-top:96px}
   .sec-head h2,.faq h2{font-size:42px}
   .explorer{border-radius:28px;padding:8px}

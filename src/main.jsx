@@ -37,7 +37,7 @@ function Ring() {
     <CircularCarousel
       items={RING} preset="panorama" intro="rise" aspectRatio={4 / 3}
       cardWidth={small ? 230 : 400} gap={small ? 14 : 26} cornerRadius={small ? 12 : 18}
-      speed={5} parallax={0.25} stretch={0.2} depthFade={0.25} fadeColor="#04321f"
+      speed={5} parallax={0.25} stretch={0.2} depthFade={0.25} fadeColor="#012c21"
       onChange={showOnPlate}
     />
   );
@@ -70,7 +70,7 @@ function Rail() {
   )));
 }
 
-mount("silk", <Silk color="#16a566" sheenColor="#d6ffe8" speed={2.4} scale={0.8} sheen={0.4} depth={0.28} glow={0.25} noiseIntensity={1.1} rotation={0.25} interactionStrength={0.7} paused={reduced} dpr={1} />);
+mount("silk", <Silk color="#05805a" sheenColor="#a9ecca" speed={2.4} scale={0.8} sheen={0.4} depth={0.28} glow={0.25} noiseIntensity={1.1} rotation={0.25} interactionStrength={0.7} paused={reduced} dpr={1} />);
 mount("ring", <Ring />);
 mount("countdown", <Countdown />);
 mount("rail", <Rail />);
