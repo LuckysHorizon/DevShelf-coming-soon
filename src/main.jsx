@@ -18,13 +18,6 @@ const mount = (id, node) => {
 };
 
 const RING = PROJECTS.map(p => ({ src: shotUrl(p), alt: `${p.name}, ${p.about}`, title: p.name }));
-const plateName = document.getElementById("plate-name");
-const plateKind = document.getElementById("plate-kind");
-const showOnPlate = i => {
-  plateName.textContent = PROJECTS[i].name;
-  plateKind.textContent = PROJECTS[i].kind;
-};
-
 function Ring() {
   const query = "(max-width: 640px)";
   const [small, setSmall] = useState(() => window.matchMedia(query).matches);
@@ -38,7 +31,6 @@ function Ring() {
       items={RING} preset="panorama" intro="rise" aspectRatio={4 / 3}
       cardWidth={small ? 230 : 400} gap={small ? 14 : 26} cornerRadius={small ? 12 : 18}
       speed={5} parallax={0.25} stretch={0.2} depthFade={0.25} fadeColor="#012c21"
-      onChange={showOnPlate}
     />
   );
 }
